@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maher Proyect | Climatización, Ingeniería y Mantenimiento de Aire Acondicionado</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome v6 Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts: Inter & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --mp-blue-dark: #0d2c54;     /* Deep engineering blue */
+            --mp-blue-light: #1b4965;    /* Modern accent blue */
+            --mp-yellow: #f4c430;        /* Warning/action yellow */
+            --mp-yellow-hover: #e0b024;  /* Darker yellow hover */
+            --mp-grey-light: #f8f9fa;    /* Ultra light grey */
+            --mp-grey-medium: #e9ecef;   /* Clean medium grey */
+            --mp-grey-dark: #495057;     /* Professional text grey */
+            --mp-white: #ffffff;
+            --mp-whatsapp-digitel: #25d366;
+            --mp-whatsapp-movistar: #00a6ff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--mp-blue-dark);
+            background-color: var(--mp-white);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Custom premium shadows */
+        .shadow-premium {
+            box-shadow: 0 10px 30px rgba(13, 44, 84, 0.08);
+        }
+        .shadow-hover {
+            transition: all 0.3s ease;
+        }
+        .shadow-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(13, 44, 84, 0.12);
+        }
+
+        /* Color custom utilities */
+        .bg-blue-dark { background-color: var(--mp-blue-dark); }
+        .bg-yellow { background-color: var(--mp-yellow); }
+        .text-blue-dark { color: var(--mp-blue-dark); }
+        .text-yellow { color: var(--mp-yellow); }
+        .btn-yellow {
+            background-color: var(--mp-yellow);
+            color: var(--mp-blue-dark);
+            font-weight: 700;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        .btn-yellow:hover {
+            background-color: var(--mp-yellow-hover);
+            color: var(--mp-blue-dark);
+            transform: translateY(-2px);
+        }
+
+        /* WhatsApp Floating Panel & Buttons */
+        .wa-float-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        @media (max-width: 768px) {
+            .wa-float-container {
+                bottom: 16px;
+                right: 16px;
+                gap: 8px;
+            }
+        }
+
+        .wa-btn-trigger {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #25d366;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .wa-btn-trigger:hover {
+            transform: scale(1.08);
+        }
+
+        /* Instagram Float Icon */
+        .ig-float-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(214, 36, 159, 0.4);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .ig-float-btn:hover {
+            transform: scale(1.08) rotate(15deg);
+            color: white;
+        }
+
+        /* Pulse animation for CTA */
+        .pulse-effect {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* Micro WhatsApp Selection Window */
+        .wa-panel {
+            background: white;
+            border-radius: 16px;
+            width: 310px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid rgba(13, 44, 84, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .wa-panel.show {
+            display: flex;
+            animation: fadeInUp 0.3s forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Image Overlay styling */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(13, 44, 84, 0.93) 40%, rgba(27, 73, 101, 0.8) 100%), 
+                        url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&q=80&w=1600') no-repeat center center;
+            background-size: cover;
+            color: var(--mp-white);
+            padding: 100px 0 120px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 60px 0 80px;
+            }
+        }
+
+        /* Custom styling for cards */
+        .feature-card {
+            border-left: 5px solid var(--mp-yellow);
+            background-color: var(--mp-grey-light);
+            border-radius: 0 12px 12px 0;
+            padding: 24px;
+        }
+
+        /* Step selector cards */
+        .step-card {
+            border: 2px solid var(--mp-grey-medium);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .step-card:hover {
+            border-color: var(--mp-blue-light);
+            background-color: rgba(27, 73, 101, 0.03);
+        }
+        .step-card.selected {
+            border-color: var(--mp-blue-dark);
+            background-color: rgba(13, 44, 84, 0.05);
+            box-shadow: inset 0 0 0 1px var(--mp-blue-dark);
+        }
+
+        /* Quick mobile operadora selector */
+        .mobile-sticky-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.08);
+            border-top: 1px solid var(--mp-grey-medium);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP NOTIFICATION BADGE -->
+    <div class="bg-blue-dark text-white text-center py-2 px-3 small d-none d-md-block">
+        <i class="fa-solid fa-triangle-exclamation text-yellow me-2"></i> 
+        Soporte técnico inmediato contra bajones eléctricos y fallas en Los Andes y Centro Occidente
+    </div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="bg-white py-3 border-bottom sticky-top shadow-sm">
+        <div class="container">
+            <div class="row align-items-center justify-content-between">
+                <!-- Brand Logo -->
+                <div class="col-12 col-md-4 text-center text-md-start mb-3 mb-md-0">
+                    <a href="#" class="text-decoration-none d-flex align-items-center justify-content-center justify-content-md-start">
+                        <div class="bg-blue-dark p-2 rounded text-yellow me-2 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                            <span class="h4 m-0 fw-bold">MP</span>
+                        </div>
+                        <div>
+                            <span class="h4 m-0 fw-bold tracking-tight text-blue-dark block font-heading">MAHER PROYECT</span>
+                            <div class="small text-muted font-heading text-uppercase tracking-widest" style="font-size: 0.65rem; letter-spacing: 1px;">Ingeniería en Climatización</div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Physical Presence Badge -->
+                <div class="col-12 col-md-5 text-center mb-3 mb-md-0">
+                    <div class="d-inline-flex align-items-center bg-light px-3 py-2 rounded-pill border">
+                        <span class="text-danger me-2"><i class="fa-solid fa-location-dot fa-bounce"></i></span>
+                        <div class="text-start small" style="line-height: 1.2;">
+                            <strong class="text-blue-dark">Sede Sambil San Cristóbal</strong>
+                            <div class="text-muted" style="font-size: 0.75rem;">Cobertura Los Andes y Centro Occidente</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fast Contact Buttons (Desk Only) -->
+                <div class="col-12 col-md-3 text-center text-md-end d-none d-md-block">
+                    <div class="small text-muted mb-1">¿Urgencia técnica? Llama ya:</div>
+                    <div class="d-flex gap-2 justify-content-end">
+                        <a href="tel:+584147146657" class="btn btn-sm btn-outline-success font-heading" style="background: rgba(37,211,102,0.05);">
+                            <i class="fa-solid fa-phone me-1"></i> Digitel
+                        </a>
+                        <a href="tel:+584147146657" class="btn btn-sm btn-outline-primary font-heading" style="background: rgba(0,166,255,0.05);">
+                            <i class="fa-solid fa-phone me-1"></i> Movistar
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section position-relative">
+        <div class="container">
+            <div class="row align-items-center py-3 py-md-5">
+                <div class="col-lg-7 text-center text-lg-start">
+                    <span class="badge bg-yellow text-blue-dark mb-3 px-3 py-2 text-uppercase fw-bold font-heading">
+                        <i class="fa-solid fa-shield-halved me-1"></i> Protección Eléctrica & Confort Térmico
+                    </span>
+                    <h1 class="display-5 fw-bold text-white mb-4 leading-tight">
+                        No dejes que el calor o un bajón apaguen tu negocio en Los Andes y Centro Occidente
+                    </h1>
+                    <p class="lead text-white-50 mb-4 fs-5" style="max-width: 650px;">
+                        Evita daños costosos por fluctuaciones eléctricas, reduce el consumo de energía y respira aire puro. Mantenimiento preventivo y correctivo especializado para hogares, comercios y clínicas, respaldado por nuestra sede física en el Sambil San Cristóbal.
+                    </p>
+                    <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start mb-4">
+                        <a href="#quote-form-section" class="btn btn-yellow btn-lg px-4 py-3 shadow-premium font-heading d-inline-flex align-items-center justify-content-center">
+                            <i class="fa-solid fa-calculator me-2"></i> Cotizar Servicio Ahora
+                        </a>
+                        <a href="#services-section" class="btn btn-outline-light btn-lg px-4 py-3 font-heading d-inline-flex align-items-center justify-content-center">
+                            Ver Servicios y Cobertura
+                        </a>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-center justify-content-lg-start text-white-50 small">
+                        <span class="text-yellow me-2"><i class="fa-solid fa-circle-check"></i></span>
+                        <span>Presupuestos transparentes basados en nuestro Tabulador Oficial. Sin sorpresas.</span>
+                    </div>
+                </div>
+                <div class="col-lg-5 d-none d-lg-block">
+                    <!-- High-tech clean aesthetics representation -->
+                    <div class="position-relative p-4 bg-white bg-opacity-10 rounded-4 border border-white border-opacity-10 backdrop-blur" style="backdrop-filter: blur(8px);">
+                        <div class="bg-blue-dark text-white p-3 rounded-3 mb-3 border border-warning">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="badge bg-danger">ESTADO EN VENEZUELA</span>
+                                <i class="fa-solid fa-bolt text-yellow fa-beat"></i>
+                            </div>
+                            <p class="small m-0"><strong>Alerta Eléctrica:</strong> El 83% de los compresores de aire quemados ocurren por acumulación de sucio que sobrecarga los amperajes ante variaciones de voltaje.</p>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&q=80&w=600" alt="Ingeniero de Maher Proyect" class="img-fluid rounded-3 shadow border border-white border-opacity-20" onerror="this.src='https://placehold.co/600x400/0d2c54/ffffff?text=Maher+Proyect+HVAC'">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: THE SHIELD AGAINST ELECTRICAL & HEALTH HAZARDS -->
+    <section class="py-5 bg-white" id="differentiators">
+        <div class="container py-3">
+            <div class="text-center max-w-700 mx-auto mb-5">
+                <span class="text-uppercase text-primary fw-bold small tracking-widest">¿Por qué es vital actuar hoy?</span>
+                <h2 class="display-6 fw-bold mt-2 text-blue-dark">Tu Escudo contra Fallos Eléctricos y Contaminación</h2>
+                <div class="bg-yellow mx-auto my-3" style="width: 80px; height: 4px; border-radius: 2px;"></div>
+                <p class="lead text-muted fs-6">
+                    En Venezuela, el mantenimiento no es un lujo; es un seguro de vida para tus equipos de climatización. 
+                    <strong class="text-blue-dark">¿Sabías que un equipo obstruido consume hasta un 40% más de energía y es propenso a quemarse durante un bajón?</strong>
+                </p>
+            </div>
+
+            <div class="row g-4 mt-2">
+                <!-- Danger 1 -->
+                <div class="col-md-4">
+                    <div class="feature-card h-100 shadow-premium shadow-hover">
+                        <div class="d-flex align-items-center justify-content-center bg-danger bg-opacity-10 text-danger rounded-3 mb-4" style="width: 50px; height: 50px;">
+                            <i class="fa-solid fa-bolt-lightning fs-4"></i>
+                        </div>
+                        <h4 class="fw-bold text-blue-dark mb-3">Compresores Quemados por Fluctuaciones</h4>
+                        <p class="text-muted small">
+                            El sucio acumulado actúa como una manta térmica que obliga a tu equipo a trabajar al doble de su capacidad. Cuando ocurre un bajón de luz, el compresor sobrecargado se quema al instante.
+                        </p>
+                        <div class="text-blue-dark small fw-semibold mt-3">
+                            <i class="fa-solid fa-circle-check text-success me-1"></i> Medimos amperajes para protegerte.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Danger 2 -->
+                <div class="col-md-4">
+                    <div class="feature-card h-100 shadow-premium shadow-hover">
+                        <div class="d-flex align-items-center justify-content-center bg-info bg-opacity-10 text-info rounded-3 mb-4" style="width: 50px; height: 50px;">
+                            <i class="fa-solid fa-wind fs-4"></i>
+                        </div>
+                        <h4 class="fw-bold text-blue-dark mb-3">Calidad de Aire Deficiente (IAQ)</h4>
+                        <p class="text-muted small">
+                            Los filtros saturados acumulan bacterias, ácaros y moho que circulan continuamente por tu hogar o negocio. Somos expertos en sistemas de purificación de aire interior y filtros de alta eficiencia.
+                        </p>
+                        <div class="text-blue-dark small fw-semibold mt-3">
+                            <i class="fa-solid fa-circle-check text-success me-1"></i> Especialistas en filtración avanzada.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Danger 3 -->
+                <div class="col-md-4">
+                    <div class="feature-card h-100 shadow-premium shadow-hover">
+                        <div class="d-flex align-items-center justify-content-center bg-warning bg-opacity-10 text-warning rounded-3 mb-4" style="width: 50px; height: 50px;">
+                            <i class="fa-solid fa-chart-line fs-4"></i>
+                        </div>
+                        <h4 class="fw-bold text-blue-dark mb-3">Consumo Eléctrico Elevado</h4>
+                        <p class="text-muted small">
+                            Un sistema obstruido y con presiones inadecuadas de refrigerante trabaja de más para enfriar el mismo volumen, disparando tu consumo y desgastando mecánicamente los componentes del equipo.
+                        </p>
+                        <div class="text-blue-dark small fw-semibold mt-3">
+                            <i class="fa-solid fa-circle-check text-success me-1"></i> Ahorro de hasta 40% en energía.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: SEGMENTATION OF SOLUTIONS -->
+    <section class="py-5 bg-light" id="solutions-segment">
+        <div class="container py-3">
+            <div class="text-center mb-5">
+                <span class="text-uppercase text-primary fw-bold small tracking-widest">Soluciones Especializadas</span>
+                <h2 class="display-6 fw-bold mt-2 text-blue-dark">Atención Diseñada para Tu Necesidad</h2>
+                <p class="text-muted max-w-600 mx-auto">Seleccionamos los mejores ingenieros y herramientas específicas según tu segmento.</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Residential Block -->
+                <div class="col-lg-6">
+                    <div class="card border-0 rounded-4 shadow-premium h-100 overflow-hidden bg-white">
+                        <div class="position-relative" style="height: 240px; overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1527689368864-3a821dbccc34?auto=format&fit=crop&q=80&w=800" alt="Climatización Residencial" class="w-full h-full object-fit-cover position-absolute top-0 start-0 w-100 h-100" onerror="this.src='https://placehold.co/800x400/0d2c54/ffffff?text=Hogar+Confort'">
+                            <span class="badge bg-warning text-blue-dark position-absolute top-3 end-3 m-3 fw-bold">RESIDENCIAL</span>
+                        </div>
+                        <div class="p-4 p-md-5 d-flex flex-column justify-content-between flex-grow-1">
+                            <div>
+                                <h3 class="fw-bold text-blue-dark mb-3">Hogar, Familia y Salud</h3>
+                                <p class="text-muted">
+                                    Aire puro, climatización silenciosa y máxima durabilidad de tus Splits o Aires de Ventana. Realizamos mantenimiento químico profundo de evaporadores y condensadores en tiempo récord.
+                                </p>
+                                <div class="bg-light p-3 rounded-3 border-start border-warning border-3 mb-4">
+                                    <h6 class="fw-bold text-blue-dark m-0 d-flex align-items-center">
+                                        <i class="fa-solid fa-award text-yellow me-2"></i> Garantía de Impecabilidad
+                                    </h6>
+                                    <p class="small text-muted m-0 mt-1">Dejamos tu casa tan limpia como la encontramos o te reembolsamos el 10% del servicio realizado.</p>
+                                </div>
+                            </div>
+                            <a href="#quote-form-section" onclick="setFormSegment('residencial')" class="btn btn-outline-primary w-100 py-3 font-heading">
+                                Agendar Mantenimiento Residencial
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Commercial & Industrial Block -->
+                <div class="col-lg-6">
+                    <div class="card border-0 rounded-4 shadow-premium h-100 overflow-hidden bg-white">
+                        <div class="position-relative" style="height: 240px; overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&q=80&w=800" alt="HVAC Comercial e Industrial" class="w-full h-full object-fit-cover position-absolute top-0 start-0 w-100 h-100" onerror="this.src='https://placehold.co/800x400/0d2c54/ffffff?text=Comercio+e+Industria'">
+                            <span class="badge bg-blue-dark text-white position-absolute top-3 end-3 m-3 fw-bold">CORPORATIVO</span>
+                        </div>
+                        <div class="p-4 p-md-5 d-flex flex-column justify-content-between flex-grow-1">
+                            <div>
+                                <h3 class="fw-bold text-blue-dark mb-3">Comercio, Clínicas e Industrias</h3>
+                                <p class="text-muted">
+                                    Diseño e ingeniería de ventilación forzada, climatización industrial, mantenimiento de sistemas centrales, ducterías y cumplimiento estricto de normativas de salud IAQ (Calidad de Aire Interior).
+                                </p>
+                                <div class="bg-light p-3 rounded-3 border-start border-primary border-3 mb-4">
+                                    <h6 class="fw-bold text-blue-dark m-0 d-flex align-items-center">
+                                        <i class="fa-solid fa-gift text-primary me-2"></i> Diagnóstico Técnico Inicial Bonificado
+                                    </h6>
+                                    <p class="small text-muted m-0 mt-1">Si contratas el proyecto o mantenimiento con nosotros, la visita técnica inicial es 100% deducible (totalmente gratis).</p>
+                                </div>
+                            </div>
+                            <a href="#quote-form-section" onclick="setFormSegment('comercial')" class="btn btn-blue-dark text-white w-100 py-3 font-heading">
+                                Cotizar Proyecto Comercial / Industrial
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: DETAILED PORTFOLIO OF TECHNICAL SERVICES -->
+    <section class="py-5 bg-white" id="services-section">
+        <div class="container py-3">
+            <div class="text-center mb-5">
+                <span class="text-uppercase text-primary fw-bold small tracking-widest">Nuestra Experiencia</span>
+                <h2 class="display-6 fw-bold mt-2 text-blue-dark">Ingeniería de Climatización que Funciona</h2>
+                <p class="text-muted max-w-600 mx-auto">Nuestros procesos y estándares técnicos están diseñados para cumplir las máximas exigencias.</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Service 1: Mantenimiento Preventivo -->
+                <div class="col-lg-4">
+                    <div class="card h-100 border-0 rounded-4 shadow-premium p-4 p-md-5 bg-light d-flex flex-column justify-content-between">
+                        <div>
+                            <span class="badge bg-success bg-opacity-10 text-success mb-3 fw-bold">EL MÁS SOLICITADO</span>
+                            <h3 class="h4 fw-bold text-blue-dark mb-3">Mantenimiento Preventivo Estandarizado</h3>
+                            <p class="text-muted small">Protección completa y calibración óptima para el rendimiento de tu aire acondicionado:</p>
+                            <ul class="list-unstyled small text-muted mb-4">
+                                <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Limpieza química profunda a presión de serpentines.</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Desinfección química de bandejas de condensado.</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Revisión técnica de presiones de gas refrigerante.</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Medición y registro de consumo eléctrico (amperaje).</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Reapriete de conexiones y bornes eléctricos.</li>
+                            </ul>
+                        </div>
+                        <button onclick="setServiceAndScroll('Preventivo')" class="btn btn-outline-dark w-100">Solicitar Preventivo</button>
+                    </div>
+                </div>
+
+                <!-- Service 2: Mantenimiento Correctivo -->
+                <div class="col-lg-4">
+                    <div class="card h-100 border-0 rounded-4 shadow-premium p-4 p-md-5 bg-light d-flex flex-column justify-content-between">
+                        <div>
+                            <span class="badge bg-warning bg-opacity-10 text-warning-emphasis mb-3 fw-bold">ASISTENCIA TÉCNICA</span>
+                            <h3 class="h4 fw-bold text-blue-dark mb-3">Mantenimiento Correctivo de Precisión</h3>
+                            <p class="text-muted small">Diagnóstico exacto y reparación rápida para restaurar la operatividad de tus sistemas:</p>
+                            <ul class="list-unstyled small text-muted mb-4">
+                                <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Diagnóstico exacto con instrumental digital calibrado.</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Corrección de fugas de gas con soldadura de alta resistencia.</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Sustitución de capacitores, motores y compresores.</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Repuestos 100% originales con stock local e inmediato.</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Alianzas con Compresores Servicios, Aldefrio y Mundo Frío.</li>
+                            </ul>
+                        </div>
+                        <button onclick="setServiceAndScroll('Correctivo')" class="btn btn-outline-dark w-100">Solicitar Reparación</button>
+                    </div>
+                </div>
+
+                <!-- Service 3: Ingeniería de Ventilación IAQ -->
+                <div class="col-lg-4">
+                    <div class="card h-100 border-0 rounded-4 shadow-premium p-4 p-md-5 bg-light d-flex flex-column justify-content-between">
+                        <div>
+                            <span class="badge bg-info bg-opacity-10 text-info-emphasis mb-3 fw-bold">DISEÑO E INGENIERÍA</span>
+                            <h3 class="h4 fw-bold text-blue-dark mb-3">Ventilación y Calidad de Aire (IAQ)</h3>
+                            <p class="text-muted small">Ambientes asépticos y flujos controlados de aire según las directrices internacionales:</p>
+                            <ul class="list-unstyled small text-muted mb-4">
+                                <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Sistemas integrales de extracción mecánica industrial.</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Renovación forzada de volumen de aire por hora (ACH).</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Filtros de aire lavables, metálicos y de alta eficiencia.</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Suministro de filtros especiales HEPA, Triplex y afines.</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Respaldo de Trox y Filtros Caracas (FILCARACA).</li>
+                            </ul>
+                        </div>
+                        <button onclick="setServiceAndScroll('Ingenieria')" class="btn btn-outline-dark w-100">Solicitar Proyecto</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: THE SAMBIL FACTOR & WARRANTIES -->
+    <section class="py-5 bg-blue-dark text-white" id="sambil-factor">
+        <div class="container py-3">
+            <div class="row align-items-center">
+                <div class="col-lg-5 mb-5 mb-lg-0 text-center text-lg-start">
+                    <span class="badge bg-yellow text-blue-dark mb-3 px-3 py-2 text-uppercase fw-bold font-heading">¿Por qué Maher Proyect?</span>
+                    <h2 class="display-5 fw-bold text-white mb-4">La tranquilidad de contar con un aliado físico y formal</h2>
+                    <p class="lead text-white-50">
+                        Eliminamos los miedos asociados con los técnicos informales e independientes. Al operar comercialmente desde una oficina física establecida, aseguramos una experiencia corporativa insuperable.
+                    </p>
+                    <div class="p-3 bg-white bg-opacity-10 rounded-3 border border-white border-opacity-10 d-inline-flex align-items-center justify-content-start text-start">
+                        <i class="fa-solid fa-circle-info text-yellow fs-3 me-3"></i>
+                        <div>
+                            <span class="fw-bold d-block text-white">Sede Física Sambil San Cristóbal</span>
+                            <span class="small text-white-50">Nivel Autolavado / Oficinas Técnicas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="row g-4">
+                        <!-- Pillar 1 -->
+                        <div class="col-sm-6">
+                            <div class="bg-white bg-opacity-5 p-4 rounded-4 border border-white border-opacity-10 h-100">
+                                <div class="text-yellow mb-3 fs-3"><i class="fa-solid fa-building-circle-check"></i></div>
+                                <h4 class="fw-bold text-white mb-2">Sede Física Real</h4>
+                                <p class="text-white-50 small mb-0">
+                                    No somos un servicio fantasma de redes sociales. Atendemos de forma constante desde nuestra sede en el Sambil, garantizando un servicio postventa efectivo y real.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Pillar 2 -->
+                        <div class="col-sm-6">
+                            <div class="bg-white bg-opacity-5 p-4 rounded-4 border border-white border-opacity-10 h-100">
+                                <div class="text-yellow mb-3 fs-3"><i class="fa-solid fa-scale-balanced"></i></div>
+                                <h4 class="fw-bold text-white mb-2">Tabulador de Costos</h4>
+                                <p class="text-white-50 small mb-0">
+                                    Adiós a los cobros especulativos. Nos regimos técnicamente según el Tabulador Oficial de Maher Proyect, permitiéndote presupuestar con transparencia total.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Pillar 3 -->
+                        <div class="col-sm-6">
+                            <div class="bg-white bg-opacity-5 p-4 rounded-4 border border-white border-opacity-10 h-100">
+                                <div class="text-yellow mb-3 fs-3"><i class="fa-solid fa-file-signature"></i></div>
+                                <h4 class="fw-bold text-white mb-2">Garantía Escrita</h4>
+                                <p class="text-white-50 small mb-0">
+                                    Cada mantenimiento, instalación y reparación de equipos de aire acondicionado cuenta con el respaldo de nuestro departamento de ingeniería de climatización.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Pillar 4 -->
+                        <div class="col-sm-6">
+                            <div class="bg-white bg-opacity-5 p-4 rounded-4 border border-white border-opacity-10 h-100">
+                                <div class="text-yellow mb-3 fs-3"><i class="fa-solid fa-handshake-angle"></i></div>
+                                <h4 class="fw-bold text-white mb-2">Aliados de Suministro</h4>
+                                <p class="text-white-50 small mb-0">
+                                    Respaldamos nuestras instalaciones con marcas de renombre: Samsung, Trox, Filtros Caracas, Hyundai, Stargreen y más.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: SUCCESS STORIES -->
+    <section class="py-5 bg-white" id="testimonials">
+        <div class="container py-3">
+            <div class="text-center mb-5">
+                <span class="text-uppercase text-primary fw-bold small tracking-widest">Opiniones Reales</span>
+                <h2 class="display-6 fw-bold mt-2 text-blue-dark">Casos de Éxito de Nuestros Clientes</h2>
+                <p class="text-muted max-w-600 mx-auto">Experiencias y testimonios reales sobre nuestros servicios de climatización y mantenimiento.</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Testimonial 1 -->
+                <div class="col-md-6">
+                    <div class="bg-light p-4 p-md-5 rounded-4 border h-100 d-flex flex-column justify-content-between shadow-premium">
+                        <div>
+                            <div class="text-warning mb-3">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-muted fst-italic">
+                                "Teníamos problemas recurrentes de humedad y mala distribución del flujo de aire en nuestro local comercial. Maher Proyect rediseñó el sistema de filtrado de aire y estableció un plan de mantenimiento preventivo mensual. Su respuesta técnica es sumamente veloz y el hecho de estar en el Sambil nos da total tranquilidad."
+                            </p>
+                        </div>
+                        <div class="d-flex align-items-center mt-4">
+                            <div class="bg-blue-dark text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 50px; height: 50px;">
+                                GO
+                            </div>
+                            <div class="ms-3">
+                                <h6 class="fw-bold text-blue-dark m-0">Gerente de Operaciones de Tienda</h6>
+                                <span class="small text-muted">Cliente Comercial - Sambil San Cristóbal</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="col-md-6">
+                    <div class="bg-light p-4 p-md-5 rounded-4 border h-100 d-flex flex-column justify-content-between shadow-premium">
+                        <div>
+                            <div class="text-warning mb-3">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-muted fst-italic">
+                                "Excelente servicio para los aires de mi apartamento en Barquisimeto. Realizaron una limpieza profunda impecable y, lo más importante, midieron el consumo eléctrico de los compresores para prevenir fallos por los bajones de luz de la zona. Muy recomendados."
+                            </p>
+                        </div>
+                        <div class="d-flex align-items-center mt-4">
+                            <div class="bg-blue-dark text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 50px; height: 50px;">
+                                CM
+                            </div>
+                            <div class="ms-3">
+                                <h6 class="fw-bold text-blue-dark m-0">Ing. Carlos M.</h6>
+                                <span class="small text-muted">Cliente Residencial - Región Centro Occidental</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 8: INTERACTIVE QUOTE FORM (MULTI-STEP) -->
+    <section class="py-5 bg-light" id="quote-form-section">
+        <div class="container py-3">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card border-0 rounded-4 shadow-premium bg-white overflow-hidden">
+                        
+                        <!-- Header inside the card -->
+                        <div class="bg-blue-dark text-white p-4 p-md-5 text-center">
+                            <h3 class="fw-bold mb-2 font-heading">Cotizador Interactivo Express</h3>
+                            <p class="text-white-50 m-0 small">Obtén una propuesta de servicio personalizada basada en nuestro Tabulador Oficial en minutos.</p>
+                            
+                            <!-- Progress Steps Bar -->
+                            <div class="d-flex justify-content-center align-items-center gap-2 mt-4">
+                                <div class="step-indicator rounded-circle bg-yellow d-flex align-items-center justify-content-center font-heading text-blue-dark fw-bold" id="step-ind-1" style="width: 35px; height: 35px; font-size: 0.9rem;">1</div>
+                                <div class="bg-white bg-opacity-25" style="width: 40px; height: 2px;" id="step-line-1"></div>
+                                <div class="step-indicator rounded-circle bg-white bg-opacity-25 d-flex align-items-center justify-content-center font-heading text-blue-dark fw-bold" id="step-ind-2" style="width: 35px; height: 35px; font-size: 0.9rem;">2</div>
+                                <div class="bg-white bg-opacity-25" style="width: 40px; height: 2px;" id="step-line-2"></div>
+                                <div class="step-indicator rounded-circle bg-white bg-opacity-25 d-flex align-items-center justify-content-center font-heading text-blue-dark fw-bold" id="step-ind-3" style="width: 35px; height: 35px; font-size: 0.9rem;">3</div>
+                                <div class="bg-white bg-opacity-25" style="width: 40px; height: 2px;" id="step-line-3"></div>
+                                <div class="step-indicator rounded-circle bg-white bg-opacity-25 d-flex align-items-center justify-content-center font-heading text-blue-dark fw-bold" id="step-ind-4" style="width: 35px; height: 35px; font-size: 0.9rem;">4</div>
+                            </div>
+                        </div>
+
+                        <!-- Card Body form inputs -->
+                        <div class="p-4 p-md-5">
+                            <form id="interactive-quote-form">
+                                
+                                <!-- STEP 1: SOLUTION TYPE -->
+                                <div class="form-step-content" id="step-block-1">
+                                    <h4 class="fw-bold text-blue-dark mb-4 text-center">Paso 1: ¿Qué tipo de solución requieres hoy?</h4>
+                                    <div class="row g-3">
+                                        <div class="col-12">
+                                            <div class="step-card p-3 d-flex align-items-center" onclick="selectStepValue(1, 'Mantenimiento Preventivo (Limpieza y protección eléctrica)')">
+                                                <div class="fs-3 text-primary me-3"><i class="fa-solid fa-shield-halved"></i></div>
+                                                <div>
+                                                    <h6 class="fw-bold m-0 text-blue-dark">Mantenimiento Preventivo</h6>
+                                                    <p class="small text-muted m-0">Limpieza profunda de serpentines, medición de presiones y protección de voltaje.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="step-card p-3 d-flex align-items-center" onclick="selectStepValue(1, 'Reparación de Emergencia (No enfría, bote de agua, falla eléctrica)')">
+                                                <div class="fs-3 text-danger me-3"><i class="fa-solid fa-temperature-arrow-up"></i></div>
+                                                <div>
+                                                    <h6 class="fw-bold m-0 text-blue-dark">Reparación de Emergencia</h6>
+                                                    <p class="small text-muted m-0">Equipos que no enfrían, botes de agua, fallas mecánicas o repuestos de compresores.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="step-card p-3 d-flex align-items-center" onclick="selectStepValue(1, 'Instalación de Nuevos Equipos / Proyecto de Ingeniería')">
+                                                <div class="fs-3 text-success me-3"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                                                <div>
+                                                    <h6 class="fw-bold m-0 text-blue-dark">Instalación y Proyectos de Ingeniería</h6>
+                                                    <p class="small text-muted m-0">Nuevos aires de ventana, Splits, sistemas centrales o control de calidad de aire (IAQ).</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="text-center mt-4">
+                                        <button type="button" class="btn btn-blue-dark text-white px-4 py-2" id="next-btn-1" disabled onclick="goNextStep(2)">Siguiente Paso <i class="fa-solid fa-arrow-right ms-1"></i></button>
+                                    </div>
+                                </div>
+
+                                <!-- STEP 2: LOCATION -->
+                                <div class="form-step-content d-none" id="step-block-2">
+                                    <h4 class="fw-bold text-blue-dark mb-4 text-center">Paso 2: ¿Dónde se encuentran ubicados tus equipos?</h4>
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <div class="step-card p-4 text-center h-100 d-flex flex-column justify-content-center align-items-center" onclick="selectStepValue(2, 'Región de Los Andes (Táchira, Mérida, Trujillo)')">
+                                                <div class="fs-2 text-primary mb-2"><i class="fa-solid fa-mountain"></i></div>
+                                                <h6 class="fw-bold text-blue-dark">Región de Los Andes</h6>
+                                                <p class="small text-muted mb-0">Táchira, Mérida, Trujillo</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="step-card p-4 text-center h-100 d-flex flex-column justify-content-center align-items-center" onclick="selectStepValue(2, 'Región Centro Occidental (Lara, Falcón, Yaracuy, Portuguesa)')">
+                                                <div class="fs-2 text-primary mb-2"><i class="fa-solid fa-map-location-dot"></i></div>
+                                                <h6 class="fw-bold text-blue-dark">Región Centro Occidental</h6>
+                                                <p class="small text-muted mb-0">Lara, Falcón, Yaracuy, Portuguesa</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex justify-content-between mt-4">
+                                        <button type="button" class="btn btn-outline-secondary px-4 py-2" onclick="goPrevStep(1)"><i class="fa-solid fa-arrow-left me-1"></i> Atrás</button>
+                                        <button type="button" class="btn btn-blue-dark text-white px-4 py-2" id="next-btn-2" disabled onclick="goNextStep(3)">Siguiente Paso <i class="fa-solid fa-arrow-right ms-1"></i></button>
+                                    </div>
+                                </div>
+
+                                <!-- STEP 3: BRAND PREFERENCE -->
+                                <div class="form-step-content d-none" id="step-block-3">
+                                    <h4 class="fw-bold text-blue-dark mb-4 text-center">Paso 3: ¿Cuál es la marca de tus equipos o de tu preferencia?</h4>
+                                    <div class="row g-3">
+                                        <div class="col-6 col-md-3">
+                                            <div class="step-card p-3 text-center h-100 d-flex flex-column justify-content-center align-items-center" onclick="selectStepValue(3, 'Samsung')">
+                                                <span class="fw-bold text-blue-dark mb-1">Samsung</span>
+                                                <span class="small text-muted d-block" style="font-size:0.7rem;">Socio Comercial</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 col-md-3">
+                                            <div class="step-card p-3 text-center h-100 d-flex flex-column justify-content-center align-items-center" onclick="selectStepValue(3, 'Stargreen')">
+                                                <span class="fw-bold text-blue-dark mb-1">Stargreen</span>
+                                                <span class="small text-muted d-block" style="font-size:0.7rem;">Socio Comercial</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 col-md-3">
+                                            <div class="step-card p-3 text-center h-100 d-flex flex-column justify-content-center align-items-center" onclick="selectStepValue(3, 'Hyundai')">
+                                                <span class="fw-bold text-blue-dark mb-1">Hyundai</span>
+                                                <span class="small text-muted d-block" style="font-size:0.7rem;">Socio Comercial</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 col-md-3">
+                                            <div class="step-card p-3 text-center h-100 d-flex flex-column justify-content-center align-items-center" onclick="selectStepValue(3, 'Otra / No estoy seguro')">
+                                                <span class="fw-bold text-blue-dark mb-1">Otra Marca / No sé</span>
+                                                <span class="small text-muted d-block" style="font-size:0.7rem;">Soporte Multimarca</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex justify-content-between mt-4">
+                                        <button type="button" class="btn btn-outline-secondary px-4 py-2" onclick="goPrevStep(2)"><i class="fa-solid fa-arrow-left me-1"></i> Atrás</button>
+                                        <button type="button" class="btn btn-blue-dark text-white px-4 py-2" id="next-btn-3" disabled onclick="goNextStep(4)">Siguiente Paso <i class="fa-solid fa-arrow-right ms-1"></i></button>
+                                    </div>
+                                </div>
+
+                                <!-- STEP 4: CONTACT & CLOSE -->
+                                <div class="form-step-content d-none" id="step-block-4">
+                                    <h4 class="fw-bold text-blue-dark mb-3 text-center">Paso final: ¿Cómo te contactamos?</h4>
+                                    <p class="text-center text-muted small mb-4">
+                                        Ingresa tus datos a continuación. El Ing. Marcos Hernández o uno de nuestros ingenieros de soporte te enviará un presupuesto estimado directamente a tu WhatsApp en menos de 15 minutos.
+                                    </p>
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label small fw-bold text-blue-dark">Nombre Completo o Empresa</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><i class="fa-solid fa-user"></i></span>
+                                                <input type="text" class="form-control" id="form-name" placeholder="Ej. Juan Pérez" required oninput="validateStepFour()">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label small fw-bold text-blue-dark">Número de WhatsApp</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><i class="fa-solid fa-phone"></i></span>
+                                                <input type="tel" class="form-control" id="form-phone" placeholder="Ej. 04147146657" required oninput="validateStepFour()">
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label small fw-bold text-blue-dark">Selecciona tu línea móvil para agilizar conexión:</label>
+                                            <div class="d-flex gap-3 justify-content-center">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="operadoraOpt" id="op-digitel" value="Digitel" checked>
+                                                    <label class="form-check-label small" for="op-digitel">
+                                                        <i class="fa-solid fa-signal text-success"></i> Mi línea es Digitel
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="operadoraOpt" id="op-movistar" value="Movistar">
+                                                    <label class="form-check-label small" for="op-movistar">
+                                                        <i class="fa-solid fa-signal text-info"></i> Mi línea es Movistar
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex justify-content-between mt-4">
+                                        <button type="button" class="btn btn-outline-secondary px-4 py-2" onclick="goPrevStep(3)"><i class="fa-solid fa-arrow-left me-1"></i> Atrás</button>
+                                        <button type="submit" class="btn btn-yellow px-4 py-2 d-flex align-items-center" id="submit-quote-btn" disabled>
+                                            <i class="fa-brands fa-whatsapp me-2 fs-5"></i> Enviar y Cotizar por WhatsApp
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER & DETAILS -->
+    <footer class="bg-blue-dark text-white pt-5 pb-5 pb-md-5" id="footer-section" style="margin-bottom: 60px;">
+        <div class="container pb-4">
+            <div class="row g-4">
+                <!-- Column 1: Identity & Legal info -->
+                <div class="col-lg-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-yellow p-2 rounded text-blue-dark me-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                            <span class="fw-bold">MP</span>
+                        </div>
+                        <h4 class="h5 m-0 fw-bold font-heading">MAHER PROYECT</h4>
+                    </div>
+                    <p class="text-white-50 small">
+                        Ing. Marcos Enrique Hernández Gómez. Especialistas en diseño, mantenimiento preventivo y correctivo de aire acondicionado con sede física de confianza en el Sambil.
+                    </p>
+                    <div class="mt-4">
+                        <h6 class="fw-bold text-yellow small font-heading">Sede Principal:</h6>
+                        <p class="text-white-50 small mb-0">
+                            📍 Centro Sambil San Cristóbal, Nivel Autolavado / Oficinas Técnicas, San Cristóbal, Estado Táchira, Venezuela.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Links / Cobertura -->
+                <div class="col-lg-4">
+                    <h5 class="fw-bold text-white mb-3 font-heading">Cobertura de Atención</h5>
+                    <ul class="list-unstyled text-white-50 small">
+                        <li class="mb-2"><i class="fa-solid fa-location-arrow text-yellow me-2"></i> <strong>Región de Los Andes:</strong> Táchira, Mérida y Trujillo.</li>
+                        <li class="mb-2"><i class="fa-solid fa-location-arrow text-yellow me-2"></i> <strong>Región Centro Occidental:</strong> Lara, Falcón, Yaracuy y Portuguesa.</li>
+                        <li class="mb-2"><i class="fa-solid fa-store text-yellow me-2"></i> Taller técnico centralizado en San Cristóbal con soporte móvil en campo.</li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Payment & Quick Contacts -->
+                <div class="col-lg-4">
+                    <h5 class="fw-bold text-white mb-3 font-heading">Métodos de Pago Aceptados</h5>
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        <span class="badge bg-light text-blue-dark px-3 py-2 border small"><i class="fa-solid fa-dollar-sign text-success me-1"></i> Zelle</span>
+                        <span class="badge bg-light text-blue-dark px-3 py-2 border small"><i class="fa-solid fa-mobile-screen-button text-primary me-1"></i> Pago Móvil</span>
+                        <span class="badge bg-light text-blue-dark px-3 py-2 border small"><i class="fa-solid fa-money-bill-wave text-success me-1"></i> Efectivo Divisas</span>
+                        <span class="badge bg-light text-blue-dark px-3 py-2 border small"><i class="fa-solid fa-building-columns text-secondary me-1"></i> Transferencias</span>
+                    </div>
+                    <h5 class="fw-bold text-white mb-3 font-heading">Canales Directos</h5>
+                    <div class="d-flex gap-2">
+                        <a href="https://instagram.com/maherproyect" target="_blank" class="btn btn-outline-light btn-sm"><i class="fa-brands fa-instagram"></i> @maherproyect</a>
+                        <a href="tel:+584147146657" class="btn btn-outline-light btn-sm"><i class="fa-solid fa-phone"></i> Llamar Directo</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright border -->
+            <div class="border-top border-white border-opacity-10 mt-5 pt-4 text-center text-white-50 small">
+                <p class="m-0">&copy; 2026 Maher Proyect. Todos los derechos reservados. Diseñado bajo optimización para Venezuela.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DUAL FLOATING SYSTEM AND WHATSAPP MODULE -->
+    <div class="wa-float-container">
+        
+        <!-- Instagram floating bubble -->
+        <a href="https://instagram.com/maherproyect" target="_blank" class="ig-float-btn shadow-premium" title="Síguenos en Instagram">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+
+        <!-- Mini Selection Menu Panel -->
+        <div class="wa-panel shadow-premium" id="whatsapp-panel">
+            <div class="bg-blue-dark text-white p-3 d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center">
+                    <div class="bg-yellow p-1 rounded-circle text-blue-dark me-2 d-flex align-items-center justify-content-center" style="width: 30px; height: 30px;">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <div>
+                        <h6 class="m-0 fw-bold font-heading small">Soporte Maher Proyect</h6>
+                        <span class="text-white-50" style="font-size: 0.7rem;">Soporte técnico inmediato</span>
+                    </div>
+                </div>
+                <button class="btn btn-link text-white p-0" onclick="toggleWaPanel()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-3 bg-light">
+                <p class="small text-muted mb-3">Elige tu operador actual para garantizar una velocidad de conexión óptima en Venezuela:</p>
+                <div class="d-grid gap-2">
+                    <a href="https://wa.me/584147146657?text=Hola,%20Maher%20Proyect.%20Necesito%20soporte%20tecnico%20de%20urgencia%20o%20cotizacion%20para%20mi%20aire%20acondicionado.%20(Red%20Digitel)" target="_blank" class="btn btn-success d-flex align-items-center justify-content-center gap-2 py-2" style="background-color: var(--mp-whatsapp-digitel); border:none;">
+                        <i class="fa-brands fa-whatsapp fs-5"></i> Conectar vía <strong>Digitel</strong>
+                    </a>
+                    <a href="https://wa.me/584147146657?text=Hola,%20Maher%20Proyect.%20Necesito%20soporte%20tecnico%20de%20urgencia%20o%20cotizacion%20para%20mi%20aire%20acondicionado.%20(Red%20Movistar)" target="_blank" class="btn btn-primary d-flex align-items-center justify-content-center gap-2 py-2" style="background-color: var(--mp-whatsapp-movistar); border:none;">
+                        <i class="fa-brands fa-whatsapp fs-5"></i> Conectar vía <strong>Movistar</strong>
+                    </a>
+                </div>
+                <div class="text-center mt-2" style="font-size: 0.65rem; color: #888;">
+                    <i class="fa-solid fa-lock"></i> Canal directo y seguro
+                </div>
+            </div>
+        </div>
+
+        <!-- Master green WhatsApp button trigger -->
+        <div class="wa-btn-trigger pulse-effect shadow-premium" onclick="toggleWaPanel()" id="master-wa-btn">
+            <i class="fa-brands fa-whatsapp"></i>
+        </div>
+    </div>
+
+    <!-- MOBILE BOTTOM STICKY CONTACT BUTTONS (Hidden on Desktop) -->
+    <div class="mobile-sticky-bar d-md-none py-2 px-3">
+        <div class="row g-2">
+            <div class="col-6">
+                <a href="https://wa.me/584147146657?text=Hola,%20Maher%20Proyect.%20Necesito%20soporte%20tecnico%20de%20urgencia%20o%20cotizacion%20para%20mi%20aire%20acondicionado.%20(Red%20Digitel)" target="_blank" class="btn btn-sm w-100 d-flex align-items-center justify-content-center py-2" style="background-color: var(--mp-whatsapp-digitel); color: white; border: none; font-size: 0.85rem; border-radius: 8px;">
+                    <i class="fa-brands fa-whatsapp me-2 fs-6"></i> <strong>DIGITEL</strong>
+                </a>
+            </div>
+            <div class="col-6">
+                <a href="https://wa.me/584147146657?text=Hola,%20Maher%20Proyect.%20Necesito%20soporte%20tecnico%20de%20urgencia%20o%20cotizacion%20para%20mi%20aire%20acondicionado.%20(Red%20Movistar)" target="_blank" class="btn btn-sm w-100 d-flex align-items-center justify-content-center py-2" style="background-color: var(--mp-whatsapp-movistar); color: white; border: none; font-size: 0.85rem; border-radius: 8px;">
+                    <i class="fa-brands fa-whatsapp me-2 fs-6"></i> <strong>MOVISTAR</strong>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Interactive Multi-step form state variables
+        const quoteFormData = {
+            step1_solution: "",
+            step2_location: "",
+            step3_brand: "",
+            step4_name: "",
+            step4_phone: ""
+        };
+
+        // UI trigger for toggle of WA floating panel
+        function toggleWaPanel() {
+            const panel = document.getElementById('whatsapp-panel');
+            panel.classList.toggle('show');
+        }
+
+        // Custom function to handle pre-selection from solution cards
+        function setFormSegment(segmentType) {
+            // Smooth scroll to the form first
+            document.getElementById('quote-form-section').scrollIntoView({ behavior: 'smooth' });
+            
+            let val = "";
+            if (segmentType === 'residencial') {
+                val = "Mantenimiento Preventivo (Limpieza y protección eléctrica)";
+            } else {
+                val = "Instalación de Nuevos Equipos / Proyecto de Ingeniería";
+            }
+            selectStepValue(1, val);
+        }
+
+        function setServiceAndScroll(serviceName) {
+            document.getElementById('quote-form-section').scrollIntoView({ behavior: 'smooth' });
+            let val = "";
+            if (serviceName === 'Preventivo') {
+                val = "Mantenimiento Preventivo (Limpieza y protección eléctrica)";
+            } else if (serviceName === 'Correctivo') {
+                val = "Reparación de Emergencia (No enfría, bote de agua, falla eléctrica)";
+            } else {
+                val = "Instalación de Nuevos Equipos / Proyecto de Ingeniería";
+            }
+            selectStepValue(1, val);
+        }
+
+        // Handle card selection inside the steps
+        function selectStepValue(stepNumber, val) {
+            // Save state
+            if (stepNumber === 1) {
+                quoteFormData.step1_solution = val;
+                document.getElementById('next-btn-1').removeAttribute('disabled');
+            } else if (stepNumber === 2) {
+                quoteFormData.step2_location = val;
+                document.getElementById('next-btn-2').removeAttribute('disabled');
+            } else if (stepNumber === 3) {
+                quoteFormData.step3_brand = val;
+                document.getElementById('next-btn-3').removeAttribute('disabled');
+            }
+
+            // Update visuals to show selected card
+            const stepBlock = document.getElementById(`step-block-${stepNumber}`);
+            const cards = stepBlock.getElementsByClassName('step-card');
+            for (let card of cards) {
+                card.classList.remove('selected');
+                // Simple search matching text within card elements
+                if (card.textContent.includes(val.split(' (')[0]) || card.textContent.includes(val)) {
+                    card.classList.add('selected');
+                }
+            }
+        }
+
+        // Navigate forward
+        function goNextStep(targetStep) {
+            // Hide all blocks
+            const blocks = document.querySelectorAll('.form-step-content');
+            blocks.forEach(b => b.classList.add('d-none'));
+
+            // Show active block
+            document.getElementById(`step-block-${targetStep}`).classList.remove('d-none');
+
+            // Update Indicator progress visuals
+            for (let i = 1; i <= 4; i++) {
+                const indicator = document.getElementById(`step-ind-${i}`);
+                const line = document.getElementById(`step-line-${i-1}`);
+
+                if (i < targetStep) {
+                    indicator.className = "step-indicator rounded-circle bg-blue-dark text-white d-flex align-items-center justify-content-center font-heading fw-bold";
+                    indicator.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (i === targetStep) {
+                    indicator.className = "step-indicator rounded-circle bg-yellow text-blue-dark d-flex align-items-center justify-content-center font-heading fw-bold";
+                    indicator.innerHTML = i;
+                } else {
+                    indicator.className = "step-indicator rounded-circle bg-white bg-opacity-25 d-flex align-items-center justify-content-center font-heading text-blue-dark fw-bold";
+                    indicator.innerHTML = i;
+                }
+
+                if (line) {
+                    if (i < targetStep) {
+                        line.className = "bg-yellow";
+                    } else {
+                        line.className = "bg-white bg-opacity-25";
+                    }
+                }
+            }
+        }
+
+        // Navigate backward
+        function goPrevStep(prevStep) {
+            goNextStep(prevStep);
+        }
+
+        // Check input validations on last step
+        function validateStepFour() {
+            const name = document.getElementById('form-name').value.trim();
+            const phone = document.getElementById('form-phone').value.trim();
+            const submitBtn = document.getElementById('submit-quote-btn');
+
+            if (name.length > 2 && phone.length > 6) {
+                submitBtn.removeAttribute('disabled');
+            } else {
+                submitBtn.setAttribute('disabled', 'true');
+            }
+        }
+
+        // Handle the final submission and build custom WhatsApp Message
+        document.getElementById('interactive-quote-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nameVal = document.getElementById('form-name').value.trim();
+            const phoneVal = document.getElementById('form-phone').value.trim();
+            const operatorRadio = document.querySelector('input[name="operadoraOpt"]:checked').value;
+
+            // Save details
+            quoteFormData.step4_name = nameVal;
+            quoteFormData.step4_phone = phoneVal;
+
+            // Formulate WhatsApp message text beautifully
+            const baseText = `Hola, Maher Proyect. Acabo de usar su Cotizador Express en la landing page y deseo solicitar una cotización basada en su Tabulador Oficial. Aquí están mis detalles:%0A%0A` +
+                             `*1. Solución:* ${quoteFormData.step1_solution}%0A` +
+                             `*2. Ubicación:* ${quoteFormData.step2_location}%0A` +
+                             `*3. Marca:* ${quoteFormData.step3_brand}%0A` +
+                             `*4. Nombre:* ${quoteFormData.step4_name}%0A` +
+                             `*5. Teléfono:* ${quoteFormData.step4_phone}%0A` +
+                             `*6. Operadora del Cliente:* ${operatorRadio}%0A%0A` +
+                             `Quedo en espera de que un ingeniero de soporte me contacte.`;
+
+            // WhatsApp link execution
+            const waNumber = "584147146657";
+            const fullWaUrl = `https://wa.me/${waNumber}?text=${baseText}`;
+
+            // Open window
+            window.open(fullWaUrl, '_blank');
+        });
+    </script>
+    
+    <!-- Bootstrap JS + Popper Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
